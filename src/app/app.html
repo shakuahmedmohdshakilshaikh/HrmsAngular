@@ -1,0 +1,75 @@
+
+<!-- <app-input></app-input> -->
+ <!-- <app-menubar></app-menubar> -->
+<!-- <div>
+  <li ><a routerLink="/inputs" >Input</a></li>
+  <li ><a routerLink="/autocomplete" >AutoComplete</a></li>
+</div> -->
+
+<mat-sidenav-container class="sidenav-container">
+  
+  <!-- Sidebar -->
+  <mat-sidenav #sidenav mode="side" opened="true" class="sidenav">
+
+    <div class="menu-title">MAIN MENU</div>
+    
+    <!-- Dashboard -->
+    <!-- <div class="menu-item active">
+      <mat-icon>dashboard</mat-icon>
+      Dashboard
+      <span class="badge">Hot</span>
+    </div>
+
+    <div class="submenu">
+      <div>Admin Dashboard</div>
+      <div>Organisation List</div>
+    </div> -->
+
+      <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </mat-expansion-panel-header>
+
+      <div class="submenu">
+        <div><a routerLink="/inputs">Admin Dashboard</a></div>
+        <div><a routerLink="/autocomplete">Organisation List</a></div>
+      </div>
+    </mat-expansion-panel>
+
+<br>
+    <!-- Employees -->
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-icon>group</mat-icon>
+        <span>Employees</span>
+      </mat-expansion-panel-header>
+
+      <div class="submenu">
+        <div><a routerLink="/departments">Add Department</a></div>
+        <div><a routerLink="/Role">Add Role</a></div>
+      </div>
+    </mat-expansion-panel>
+
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content>
+
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>My Application</span>
+    </mat-toolbar>
+
+    <div class="main-content">
+     <!-- routing one to another page -->
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
+
+<!-- <router-outlet /> -->
