@@ -1,0 +1,67 @@
+.container {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.header button {
+  margin-left: 10px;
+}
+.search-box {
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+}
+
+.active {
+//   background: green;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.inactive {
+  background: red;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.pagination {
+  margin-top: 10px;
+}
+
+.pagination button {
+  margin: 3px;
+  padding: 5px 10px;
+}
+
+.pagination .active {
+  background: orange;
+  color: white;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+.Serched {
+   width: 300px;
+  height: 40px;
+  padding: 8px 12px;
+  font-size: 16px;
+}
+
+.dropdown {
+  width: 220px;
+}
