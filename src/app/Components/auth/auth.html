@@ -1,0 +1,85 @@
+<div class="auth-container">
+  <mat-card class="auth-card">
+    <mat-card-title>HRMS Authentication</mat-card-title>
+
+    <mat-button-toggle-group [(ngModel)]="mode" (ngModelChange)="setMode($event)" aria-label="Mode">
+      <mat-button-toggle value="login">Login</mat-button-toggle>
+      <mat-button-toggle value="register">Register</mat-button-toggle>
+      <mat-button-toggle value="forgot">Forgot Password</mat-button-toggle>
+    </mat-button-toggle-group>
+
+    <div class="status-messages">
+      <div *ngIf="error" class="error">{{ error }}</div>
+      <div *ngIf="success" class="success">{{ success }}</div>
+    </div>
+
+    <form #form="ngForm" (ngSubmit)="mode === 'login' ? submitLogin(form) : mode === 'register' ? submitRegister(form) : submitForgot(form)">
+
+      <ng-container *ngIf="mode === 'register'">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>First Name</mat-label>
+          <input matInput name="firstName" required [(ngModel)]="registerModel.firstName" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Last Name</mat-label>
+          <input matInput name="lastName" [(ngModel)]="registerModel.lastName" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Department Id</mat-label>
+          <input matInput type="number" name="departmentId" required [(ngModel)]="registerModel.departmentId" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Designation Id</mat-label>
+          <input matInput type="number" name="designationId" required [(ngModel)]="registerModel.designationId" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Role Id</mat-label>
+          <input matInput type="number" name="roleId" required [(ngModel)]="registerModel.roleId" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" required [(ngModel)]="registerModel.email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" name="password" required [(ngModel)]="registerModel.password" />
+        </mat-form-field>
+      </ng-container>
+
+      <ng-container *ngIf="mode === 'login'">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" required [(ngModel)]="loginModel.email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" name="password" required [(ngModel)]="loginModel.password" />
+        </mat-form-field>
+      </ng-container>
+
+      <ng-container *ngIf="mode === 'forgot'">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" required [(ngModel)]="forgotModel.email" />
+        </mat-form-field>
+      </ng-container>
+
+      <button mat-raised-button color="primary" class="full-width" [disabled]="loading" type="submit">
+        {{ mode === 'login' ? 'Login' : mode === 'register' ? 'Register' : 'Send Reset Link' }}
+      </button>
+    </form>
+
+    <div class="links">
+      <a (click)="setMode('login')">Login</a>
+      <a (click)="setMode('register')">Register</a>
+      <a (click)="setMode('forgot')">Forgot Password</a>
+    </div>
+  </mat-card>
+</div>

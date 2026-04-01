@@ -19,6 +19,14 @@ export class DepartmentService {
   );
   }
 
+  // GetAllDepartment(): Observable<any>{
+  //   return this.http.get<any>(`${this.apiUrl}/GetAllDepartments` )
+  // }
+
+  getAllDepartments() {
+  return this.http.get<any>(`${this.apiUrl}/GetAllDepartments`);
+}
+
   // ADD Department
   addDepartment(data: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/AddDepartment`, data);

@@ -8,6 +8,8 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 
@@ -22,18 +24,19 @@ import { NgFor } from '@angular/common';
     MatInputModule,
     FormsModule,
     MatFormFieldModule,
-    MatSelectModule,    
+    MatSelectModule,
     MatAutocompleteModule,
     MatToolbarModule,
     MatMenuModule,
     MatIconModule,
     MatButtonModule,
+    MatCardModule,
+    MatButtonToggleModule,
     CommonModule,
     MatTableModule,
-     MatDialogModule,
-     MatFormFieldModule,
+    MatDialogModule,
+    MatFormFieldModule,
     MatPaginatorModule
-     
   ]
 })
 export class MaterialModule {}
