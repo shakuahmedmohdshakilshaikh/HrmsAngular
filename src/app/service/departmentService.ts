@@ -1,13 +1,16 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DepartmentService {
 
-  private apiUrl = 'https://localhost:44320/api/Department';
+  // private apiUrl = 'https://localhost:44320/api/Department';
+
+  private apiUrl = environment.apiurl + '/Department'; 
 
   constructor(private http: HttpClient) {}
 
@@ -23,7 +26,7 @@ export class DepartmentService {
   //   return this.http.get<any>(`${this.apiUrl}/GetAllDepartments` )
   // }
 
-  getAllDepartments() {
+  getAllDepartments() : Observable<any>{
   return this.http.get<any>(`${this.apiUrl}/GetAllDepartments`);
 }
 

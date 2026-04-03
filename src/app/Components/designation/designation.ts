@@ -158,13 +158,13 @@ export class Designation {
       });
   }
 
-  // ✅ DELETE
+  // DELETE
   deleteDesignation(id: number) {
     this.designationService.deleteDesignation(id)
       .subscribe(() => this.loadDesignation());
   }
 
-  // ✅ EXPORT DATA
+  // EXPORT DATA
   getExportData() {
     return this.designations.map(r => ({
       Id: r.designationId,
@@ -176,7 +176,7 @@ export class Designation {
     }));
   }
 
-  // ✅ EXCEL
+  //  EXCEL
   exportExcel() {
     const worksheet = XLSX.utils.json_to_sheet(this.getExportData());
     const workbook = { Sheets: { Data: worksheet }, SheetNames: ['Data'] };
@@ -186,7 +186,7 @@ export class Designation {
     saveAs(new Blob([excelBuffer]), 'Designation.xlsx');
   }
 
-  // ✅ PDF
+  //  PDF
   exportPDF() {
     const doc = new jsPDF();
     const data = this.getExportData();

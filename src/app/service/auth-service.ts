@@ -1,31 +1,34 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment.development';
 
-interface LoginPayload {
-  email: string;
-  password: string;
-}
+// interface LoginPayload {
+//   email: string;
+//   password: string;
+// }
 
-interface RegisterPayload {
-  email: string;
-  password: string;
-  firstName: string;
-  lastName: string;
-  roleId: number;
-  departmentId: number;
-  designationId: number;
-}
+// interface RegisterPayload {
+//   email: string;
+//   password: string;
+//   firstName: string;
+//   lastName: string;
+//   roleId: number;
+//   departmentId: number;
+//   designationId: number;
+// }
 
-interface ForgotPasswordPayload {
-  email: string;
-}
+// interface ForgotPasswordPayload {
+//   email: string;
+// }
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly baseUrl = 'https://localhost:44320/api/Auth';
+  // private readonly baseUrl = 'https://localhost:44320/api/Auth';
+
+  private readonly baseUrl = environment.apiurl + '/Auth';
 
   constructor(private http: HttpClient) {}
 

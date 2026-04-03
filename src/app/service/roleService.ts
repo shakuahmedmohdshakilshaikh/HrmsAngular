@@ -22,6 +22,10 @@ export class RoleService {
   );
   }
   
+  // GetallDepartments
+  getAllROles(): Observable<any>{
+    return this.http.get<any>(`${this.apiUrl}/GetAllROles`)
+  }
 
   // ADD Department
   addRole(data: any): Observable<any> {

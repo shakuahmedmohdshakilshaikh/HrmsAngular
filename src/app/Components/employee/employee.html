@@ -1,0 +1,431 @@
+<p>employee works!</p>
+<div class="container">
+ <!-- HEADER -->
+  <div class="header">
+    <h2>Designations</h2>
+
+    <div class="actions">
+      <!-- EXPORT -->
+      <button mat-stroked-button [matMenuTriggerFor]="menu">
+        Export <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="exportExcel()">Excel</button>
+        <button mat-menu-item (click)="exportPDF()">PDF</button>
+      </mat-menu>
+
+      <!-- ADD -->
+      <button mat-raised-button color="primary" (click)="openAddDialog()">
+        + Add Designation
+      </button>
+    </div>
+  </div>
+
+   <!-- FILTER ROW -->
+  <div class="filter-row">
+
+    <!-- LEFT -->
+    <div class="left">
+      <mat-paginator
+        [length]="totalRecords"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="[5,10,25]"
+        (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
+
+      <!-- CENTER -->
+    <div class="center">
+      <input
+        placeholder="Search..."
+        [(ngModel)]="searchText"
+        (keyup)="applyFilter()">
+    </div>
+
+     <!-- RIGHT -->
+    <div class="right">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select [(ngModel)]="statusFilter" (selectionChange)="applyFilter()">
+          <mat-option value="">All</mat-option>
+          <mat-option value="Active">Active</mat-option>
+          <mat-option value="Inactive">Inactive</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+       <mat-form-field appearance="outline">
+        <mat-label>Order</mat-label>
+        <mat-select [(ngModel)]="sortOrder" (selectionChange)="applyFilter()">
+          <mat-option value="asc">Ascending</mat-option>
+          <mat-option value="desc">Descending</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+       </div>
+
+    </div>
+
+     <!-- TABLE -->
+  <table mat-table [dataSource]="employee">
+    <!-- ID Column -->
+    <ng-container matColumnDef="employeeId">
+      <th mat-header-cell *matHeaderCellDef> ID </th>
+      <td mat-cell *matCellDef="let element"> 
+
+        {{element.employeeId}} </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="firstName">
+  <th mat-header-cell *matHeaderCellDef
+      class="sortable"
+      (click)="onSort('firstName')">
+    Name ↑↓
+  </th>
+
+  <td mat-cell *matCellDef="let element">
+      <img
+    *ngIf="element.imagePath"
+    [src]="'https://localhost:44320' + element.imagePath"
+    alt="Employee Photo"
+    width="40"
+    height="40"
+    style="border-radius: 50%; margin-right: 8px; object-fit: cover;"
+  />
+    {{element.firstName}} {{element.lastName}}
+  </td>
+</ng-container>
+
+    <!-- Email Column -->
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef> Email </th>
+      <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+    </ng-container>
+
+     <!-- Contact Number Column -->
+     <ng-container matColumnDef="contactNumber">
+      <th mat-header-cell *matHeaderCellDef>  Number </th>
+      <td mat-cell *matCellDef="let element"> {{element.contactNumber}} </td>
+    </ng-container>
+
+    <!-- Joining Date Column -->
+    <ng-container matColumnDef="joiningDate">
+      <th mat-header-cell *matHeaderCellDef> Joining Date </th>
+      <td mat-cell *matCellDef="let element"> {{element.joiningDate | date}} </td>
+    </ng-container>
+
+    <!-- Birth Date Column -->
+    <ng-container matColumnDef="birthDate">
+      <th mat-header-cell *matHeaderCellDef> Birth Date </th>
+      <td mat-cell *matCellDef="let element"> {{element.birthDate | date}} </td>
+    </ng-container>
+
+     <!-- Department Column -->
+     <ng-container matColumnDef="departmentName">
+      <th mat-header-cell *matHeaderCellDef> Department </th>
+      <td mat-cell *matCellDef="let element"> {{element.departmentName}} </td>
+    </ng-container>
+
+     <!-- Role Column -->
+     <ng-container matColumnDef="roleName">
+      <th mat-header-cell *matHeaderCellDef> Role </th>
+      <td mat-cell *matCellDef="let element"> {{element.roleName}} </td>
+    </ng-container>
+
+     <!-- Designation Column -->
+     <ng-container matColumnDef="designationName">
+      <th mat-header-cell *matHeaderCellDef> Designation </th>
+      <td mat-cell *matCellDef="let element"> {{element.designationName}} </td>
+    </ng-container>
+
+    
+    
+     <!-- Address Column -->
+     <ng-container matColumnDef="address">
+      <th mat-header-cell *matHeaderCellDef> Address </th>
+      <td mat-cell *matCellDef="let element"> {{element.address}} </td>
+        </ng-container> 
+    
+        <!--Gender Column-->
+        <ng-container matColumnDef="gender">
+            <th mat-header-cell *matHeaderCellDef> Gender </th>
+            <td mat-cell *matCellDef="let element"> {{element.gender}} </td>
+        </ng-container>
+
+           <!-- STATUS -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef class="sortable" (click)="onSort('status')">
+        Status ↑↓
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <span [ngClass]="row.status === 'Active' ? 'active' : 'inactive'">
+          {{row.status}}
+        </span>
+      </td>
+    </ng-container>
+
+       <!-- about column -->
+<ng-container matColumnDef="about">
+  <th mat-header-cell *matHeaderCellDef> About </th>
+  <td mat-cell *matCellDef="let element"> {{element.about}} </td>
+</ng-container>
+
+<!-- ACTIONS -->
+<ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef> Actions </th>
+  <td mat-cell *matCellDef="let row">
+    <button mat-icon-button color="primary" (click)="openEditDialog(row)">
+      <mat-icon>edit</mat-icon>
+    </button>
+
+    <button mat-icon-button color="warn" (click)="deleteEmployee(row.employeeId)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </td>
+</ng-container>
+
+<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+<tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+ </table>
+ 
+
+  <!-- ADD DIALOG -->
+       <ng-template #addDialog>
+  <div class="dialog-container">
+
+    <!-- HEADER -->
+    <div class="dialog-header">
+      <h2>Add New Employee</h2>
+      <button mat-icon-button (click)="dialog.closeAll()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="dialog-body">
+      
+      <div class="form-grid">
+          <!-- <mat-form-field appearance="outline">
+  <mat-label>Upload Photo</mat-label>
+  <input type="file" (change)="onFileSelected($event)" />
+</mat-form-field> -->
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput [(ngModel)]="newEmployee.firstName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput [(ngModel)]="newEmployee.lastName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="newEmployee.email">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [(ngModel)]="newEmployee.password" type="password">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Joining Date</mat-label>
+          <input matInput [(ngModel)]="newEmployee.joiningDate" type="date">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Birth Date</mat-label>
+          <input matInput [(ngModel)]="newEmployee.birthDate" type="date">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-select [(ngModel)]="newEmployee.roleId">
+            <mat-option *ngFor="let r of roles" [value]="r.roleId">
+              {{ r.roleName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Department</mat-label>
+          <mat-select [(ngModel)]="newEmployee.departmentId">
+            <mat-option *ngFor="let d of departments" [value]="d.departmentId">
+              {{ d.departmentName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Designation</mat-label>
+          <mat-select [(ngModel)]="newEmployee.designationId">
+            <mat-option *ngFor="let d of designations" [value]="d.designationId">
+              {{ d.designationName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select [(ngModel)]="newEmployee.status">
+            <mat-option value="Active">Active</mat-option>
+            <mat-option value="Inactive">Inactive</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput [(ngModel)]="newEmployee.contactNumber">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Address</mat-label>
+          <input matInput [(ngModel)]="newEmployee.address">
+        </mat-form-field>
+
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>About</mat-label>
+        <textarea matInput rows="4" [(ngModel)]="newEmployee.about"></textarea>
+      </mat-form-field>
+
+      <div class="dialog-actions">
+        <button mat-button (click)="dialog.closeAll()">Cancel</button>
+        <button mat-raised-button color="primary" (click)="saveEmployee()">
+          Save
+        </button>
+      </div>
+
+    </div>
+  </div>
+</ng-template>
+
+ <!-- EDIT DIALOG -->
+
+ <ng-template #editDialog>
+  <div class="dialog-container">
+
+    <!-- HEADER -->
+    <div class="dialog-header">
+      <h2>Edit Employee</h2>
+      <button mat-icon-button (click)="dialog.closeAll()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="dialog-body">
+
+      <div class="form-grid">
+
+      
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput [(ngModel)]="newEmployee.firstName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput [(ngModel)]="newEmployee.lastName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="newEmployee.email">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput [(ngModel)]="newEmployee.password" type="password">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Joining Date</mat-label>
+          <input matInput [(ngModel)]="newEmployee.joiningDate" type="date">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Birth Date</mat-label>
+          <input matInput [(ngModel)]="newEmployee.birthDate" type="date">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-select [(ngModel)]="newEmployee.roleId">
+            <mat-option *ngFor="let r of roles" [value]="r.roleId">
+              {{ r.roleName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Department</mat-label>
+          <mat-select [(ngModel)]="newEmployee.departmentId">
+            <mat-option *ngFor="let d of departments" [value]="d.departmentId">
+              {{ d.departmentName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Designation</mat-label>
+          <mat-select [(ngModel)]="newEmployee.designationId">
+            <mat-option *ngFor="let d of designations" [value]="d.designationId">
+              {{ d.designationName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select [(ngModel)]="newEmployee.status">
+            <mat-option value="Active">Active</mat-option>
+            <mat-option value="Inactive">Inactive</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput [(ngModel)]="newEmployee.contactNumber">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Address</mat-label>
+          <input matInput [(ngModel)]="newEmployee.address">
+        </mat-form-field>
+
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>About</mat-label>
+        <textarea matInput rows="4" [(ngModel)]="newEmployee.about"></textarea>
+      </mat-form-field>
+<!-- 
+        <mat-form-field appearance="outline">
+       <mat-label>Upload Photo</mat-label>
+      <input type="file" (change)="onFileSelected($event)" />
+      </mat-form-field> -->
+
+
+      <div class="dialog-actions">
+        <button mat-button (click)="dialog.closeAll()">Cancel</button>
+        <button mat-raised-button color="primary" (click)="updateEmployee()">
+          Update
+        </button>
+      </div>
+
+    </div>
+  </div>
+</ng-template>
+  
+
+    
+
+
+
+</div>
+
